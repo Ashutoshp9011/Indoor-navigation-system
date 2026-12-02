@@ -15,6 +15,10 @@ import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.sin
+import com.indoornav.data.BuildingNode
+import com.indoornav.data.CorridorSide
+import com.indoornav.data.SemanticNodeType
+import com.indoornav.data.RoomSize
 
 /**
  * State exposed by the IndoorMapEngine to ViewModels and UI.
@@ -30,7 +34,9 @@ data class MappingEngineState(
     val currentHeading: Vector2D = Vector2D.FORWARD,
     val nodes: List<MapNode> = emptyList(),
     val segments: List<PathSegment> = emptyList(),
+    val buildingNodes: List<BuildingNode> = emptyList(),
     val completedMap: IndoorMap? = null
+
 )
 
 /**
@@ -71,6 +77,8 @@ class IndoorMapEngine(
 
     private val nodesList = mutableListOf<MapNode>()
     private val segmentsList = mutableListOf<PathSegment>()
+
+    private val buildingNodesList = mutableListOf<BuildingNode>()
 
     private var wasPaused = false
 
@@ -226,6 +234,51 @@ class IndoorMapEngine(
     }
 
     /**
+     * Adds a semantic node at the current mapped position.
+     *
+     * For rooms, side and size are required.
+     * The saved position is the corridor attachment position.
+     * Room geometry can be offset from this position later,
+     * once corridor width is known.
+     */
+    fun addBuildingNode(
+        name: String,
+        type: SemanticNodeType,
+        side: CorridorSide? = null,
+        roomSize: RoomSize? = null
+    ): BuildingNode? {
+
+        if (!_state.value.isMapping) return null
+        if (name.isBlank()) return null
+
+        // Rooms must have a side and a size.
+        if (type == SemanticNodeType.ROOM) {
+            if (side == null || roomSize == null) return null
+        }
+
+        val position = computeCurrentMapPosition()
+
+        val buildingNode = BuildingNode(
+            name = name.trim(),
+            type = type,
+            x = position.x,
+            z = position.z,
+            side = side,
+            roomSize = roomSize,
+            rotationRadians = activeMapDirection.angleRadians()
+        )
+
+        buildingNodesList.add(buildingNode)
+
+        updateState(
+            isPaused = _state.value.isPaused,
+            pauseMessage = _state.value.pauseMessage
+        )
+
+        return buildingNode
+    }
+
+    /**
      * Called when the user presses FINISH.
      * Stops tracking, creates final END node, finalizes the last segment,
      * and returns the completed IndoorMap.
@@ -293,6 +346,8 @@ class IndoorMapEngine(
         currentSegmentStartNode = null
         wasPaused = false
         _state.value = MappingEngineState()
+        nodesList.clear()
+        segmentsList.clear()
     }
 
     /**
@@ -300,6 +355,7 @@ class IndoorMapEngine(
      * accumulated segment distance from the start node along the active map direction.
      */
     private fun computeCurrentMapPosition(): Vector2D {
+
         val startNode = currentSegmentStartNode ?: return Vector2D.ZERO
         return Vector2D(
             x = startNode.x + activeSegmentDistance * activeMapDirection.x,
@@ -311,8 +367,10 @@ class IndoorMapEngine(
         val currentPos = computeCurrentMapPosition()
         val totalDist = completedPathDistance + activeSegmentDistance
         val directDist = currentPos.length
+        val buildingNodes: List<BuildingNode> = emptyList()
 
         _state.value = MappingEngineState(
+            buildingNodes = buildingNodesList.toList(),
             isMapping = isMapping,
             isPaused = isPaused,
             pauseMessage = pauseMessage,
@@ -324,6 +382,7 @@ class IndoorMapEngine(
             nodes = nodesList.toList(),
             segments = segmentsList.toList(),
             completedMap = _state.value.completedMap
+
         )
     }
 }

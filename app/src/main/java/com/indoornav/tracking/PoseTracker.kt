@@ -13,6 +13,10 @@ import com.indoornav.mapping.IndoorMapEngine
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import com.indoornav.data.BuildingNode
+import com.indoornav.data.CorridorSide
+import com.indoornav.data.RoomSize
+import com.indoornav.data.SemanticNodeType
 
 enum class TrackingStatus {
     IDLE,
@@ -34,6 +38,7 @@ data class TrackerUiState(
     val currentHeading: Vector2D = Vector2D.FORWARD,
     val nodes: List<MapNode> = emptyList(),
     val segments: List<PathSegment> = emptyList(),
+    val buildingNodes: List<BuildingNode> = emptyList(),
     val completedMap: IndoorMap? = null,
     val latestPose: Pose? = null
 )
@@ -135,6 +140,28 @@ class PoseTracker(
     /**
      * User pressed FINISH button.
      */
+
+    /**
+     * Adds a semantic building node at the current mapped position.
+     */
+    fun addBuildingNode(
+        name: String,
+        type: SemanticNodeType,
+        side: CorridorSide? = null,
+        roomSize: RoomSize? = null
+    ): BuildingNode? {
+
+        val node = mapEngine.addBuildingNode(
+            name = name,
+            type = type,
+            side = side,
+            roomSize = roomSize
+        )
+
+        syncState(_state.value.trackingStatus, _state.value.statusMessage)
+
+        return node
+    }
     fun finishMapping(mapName: String = "Indoor Map"): IndoorMap? {
         val result = mapEngine.finishMapping(latestPose, mapName)
         syncState(_state.value.trackingStatus, _state.value.statusMessage)
@@ -161,6 +188,7 @@ class PoseTracker(
             currentHeading = engineState.currentHeading,
             nodes = engineState.nodes,
             segments = engineState.segments,
+            buildingNodes = engineState.buildingNodes,
             completedMap = engineState.completedMap,
             latestPose = latestPose
         )
