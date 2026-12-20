@@ -68,6 +68,7 @@ fun MappingScreen(
     var isMapExpanded by remember { mutableStateOf(false) }
     var showAddNodeDialog by remember { mutableStateOf(false) }
     var selectedSide by remember { mutableStateOf<CorridorSide?>(null) }
+    var showTypeDialog by remember { mutableStateOf(false) }
 
     Box(modifier = Modifier.fillMaxSize()) {
         // 1. Primary View: Fullscreen AR Camera Feed
