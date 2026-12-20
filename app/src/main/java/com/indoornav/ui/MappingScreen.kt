@@ -49,6 +49,12 @@ import com.indoornav.data.IndoorMap
 import com.indoornav.tracking.CameraGLSurfaceView
 import com.indoornav.tracking.PoseTracker
 import com.indoornav.tracking.TrackingStatus
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import com.indoornav.data.CorridorSide
+import androidx.compose.material3.OutlinedTextField
+import com.indoornav.data.SemanticNodeType
+import com.indoornav.data.RoomSize
 
 @Composable
 fun MappingScreen(
@@ -60,6 +66,8 @@ fun MappingScreen(
     val activity = LocalContext.current as Activity
 
     var isMapExpanded by remember { mutableStateOf(false) }
+    var showAddNodeDialog by remember { mutableStateOf(false) }
+    var selectedSide by remember { mutableStateOf<CorridorSide?>(null) }
 
     Box(modifier = Modifier.fillMaxSize()) {
         // 1. Primary View: Fullscreen AR Camera Feed
@@ -258,6 +266,62 @@ fun MappingScreen(
             }
         }
 
+
+        if (showAddNodeDialog) {
+            AlertDialog(
+                onDismissRequest = {
+                    showAddNodeDialog = false
+                    selectedSide = null
+                },
+                title = {
+                    Text("Select Corridor Side")
+                },
+                text = {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Text("Where is the node located relative to the corridor?")
+
+                        Button(
+                            onClick = {
+                                selectedSide = CorridorSide.LEFT
+                                showAddNodeDialog = false
+                                showTypeDialog = true
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("LEFT SIDE")
+                        }
+
+                        Button(
+                            onClick = {
+                                selectedSide = CorridorSide.RIGHT
+                                showAddNodeDialog = false
+                                showTypeDialog = true
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("RIGHT SIDE")
+                        }
+                    }
+                },
+
+                confirmButton = {},
+                dismissButton = {
+                    TextButton(
+                        onClick = {
+                            showAddNodeDialog = false
+                            selectedSide = null
+                        }
+                    ) {
+                        Text("CANCEL")
+                    }
+                }
+            )
+        }
+
+
+
         // 4. Bottom Controls
         Box(
             modifier = Modifier
@@ -301,6 +365,28 @@ fun MappingScreen(
                     modifier = Modifier.fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
+
+                    Button(
+                        onClick = {
+                            selectedSide = null
+                            showAddNodeDialog = true
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(52.dp),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color(0xFF26A69A),
+                            contentColor = Color.White
+                        )
+                    ) {
+                        Text(
+                            text = "+ ADD NODE",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+
                     // Turn Buttons Row
                     Row(
                         modifier = Modifier.fillMaxWidth(),
