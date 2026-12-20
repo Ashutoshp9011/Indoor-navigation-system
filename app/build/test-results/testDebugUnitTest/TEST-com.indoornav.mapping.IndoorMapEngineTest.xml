@@ -1,15 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.indoornav.mapping.IndoorMapEngineTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-09-08T17:27:34" hostname="ASHUTOSH" time="0.021">
+<testsuite name="com.indoornav.mapping.IndoorMapEngineTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-12-20T18:33:51" hostname="ASHUTOSH" time="0.073">
   <properties/>
-  <testcase name="testRotationInPlaceIgnored" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.014"/>
+  <testcase name="testJunctionBranchingAndDeadEndDetection" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.025"/>
+  <testcase name="testRotationInPlaceIgnored" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.001"/>
+  <testcase name="testClearVerticalConnectorLinkViaUpdateBuildingNode" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.0"/>
   <testcase name="testPauseAndResumePreventsSuddenJump" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.0"/>
   <testcase name="testIndoorMapJsonSerializationRoundTrip" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.003"/>
-  <testcase name="testExampleUserJourneyWithTurns" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.0"/>
-  <testcase name="testSidewaysMotionIgnored" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.001"/>
-  <testcase name="testVerticalMotionIgnored" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.0"/>
+  <testcase name="testRoomAutoCreatesDoorAndEdgeAndPersistsOnFinish" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.007"/>
+  <testcase name="testExampleUserJourneyWithTurns" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.001"/>
+  <testcase name="testLegacyJsonWithoutOptionalFieldsLoadsSafely" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.001"/>
+  <testcase name="testSidewaysMotionIgnored" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.0"/>
+  <testcase name="testRoomGeometryLeftVsRightPlacement" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.001"/>
+  <testcase name="testConnectToNodeClosesCorridorLoopWithoutDuplicateEnd" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.002"/>
+  <testcase name="testVerticalMotionIgnored" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.002"/>
   <testcase name="testNoiseThresholdFiltersMicroJitter" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.001"/>
-  <testcase name="testStartMappingInitializesOriginAndNode0" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.001"/>
-  <testcase name="testStraightForwardWalkingDistanceAccumulation" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.0"/>
+  <testcase name="testSummaryCountsExcludesStartAndExitFromDeadEnds" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.005"/>
+  <testcase name="testResetClearsBuildingNodesAndEdges" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.002"/>
+  <testcase name="testUnifiedEdgesDeduplicateRepeatedCallsAndLinkStandaloneDoor" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.002"/>
+  <testcase name="testStartMappingInitializesOriginAndNode0" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.0"/>
+  <testcase name="testStraightForwardWalkingDistanceAccumulation" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.001"/>
+  <testcase name="testCrossFloorStairsCreatesEdgeWhenConnectedNodeIdSet" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.001"/>
+  <testcase name="testUpdateAndRemoveBuildingNodeSyncsDoorAndEdges" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.011"/>
+  <testcase name="testShortSegmentJunctionPromotesAnchorNodeLabel" classname="com.indoornav.mapping.IndoorMapEngineTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

@@ -2,6 +2,7 @@ package com.indoornav.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
@@ -53,6 +55,15 @@ fun SavedMapsScreen(
     var mapToRename by remember { mutableStateOf<IndoorMap?>(null) }
     var renameText by remember { mutableStateOf("") }
     var mapToDelete by remember { mutableStateOf<IndoorMap?>(null) }
+    var selectedBuildingFilter by remember { mutableStateOf<String?>(null) }
+
+    val buildings = remember(maps) {
+        maps.map { it.buildingId }.distinct().sorted()
+    }
+    val filteredMaps = remember(maps, selectedBuildingFilter) {
+        val list = if (selectedBuildingFilter == null) maps else maps.filter { it.buildingId == selectedBuildingFilter }
+        list.sortedWith(compareBy<IndoorMap> { it.buildingId }.thenBy { it.floorNumber }.thenByDescending { it.createdAt })
+    }
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -90,9 +101,33 @@ fun SavedMapsScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            // Building filter chips when multiple buildings exist
+            if (buildings.size > 1) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState())
+                        .padding(vertical = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    FilterChip(
+                        label = "All Buildings",
+                        selected = selectedBuildingFilter == null,
+                        onClick = { selectedBuildingFilter = null }
+                    )
+                    buildings.forEach { building ->
+                        FilterChip(
+                            label = building,
+                            selected = selectedBuildingFilter == building,
+                            onClick = { selectedBuildingFilter = building }
+                        )
+                    }
+                }
+            }
 
-            if (maps.isEmpty()) {
+            Spacer(modifier = Modifier.height(10.dp))
+
+            if (filteredMaps.isEmpty()) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -120,13 +155,13 @@ fun SavedMapsScreen(
                     modifier = Modifier.fillMaxSize(),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    items(maps, key = { it.id }) { map ->
+                    items(filteredMaps, key = { it.id }) { map ->
                         SavedMapCard(
                             map = map,
                             onView = { onViewMap(map) },
                             onRename = {
-                                mapToRename = map
                                 renameText = map.name
+                                mapToRename = map
                             },
                             onDelete = { mapToDelete = map }
                         )
@@ -145,17 +180,16 @@ fun SavedMapsScreen(
                 OutlinedTextField(
                     value = renameText,
                     onValueChange = { renameText = it },
-                    label = { Text("New Name") },
+                    label = { Text("Map Name") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
             },
             confirmButton = {
                 Button(
+                    enabled = renameText.isNotBlank(),
                     onClick = {
-                        if (renameText.isNotBlank()) {
-                            onRenameMap(targetMap.id, renameText.trim())
-                        }
+                        onRenameMap(targetMap.id, renameText.trim())
                         mapToRename = null
                     }
                 ) {
@@ -175,7 +209,7 @@ fun SavedMapsScreen(
         AlertDialog(
             onDismissRequest = { mapToDelete = null },
             title = { Text("Delete Map") },
-            text = { Text("Are you sure you want to delete '${targetMap.name}'? This cannot be undone.") },
+            text = { Text("Delete \"${targetMap.name}\"? This action cannot be undone.") },
             confirmButton = {
                 Button(
                     onClick = {
@@ -197,6 +231,30 @@ fun SavedMapsScreen(
 }
 
 @Composable
+private fun FilterChip(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .background(
+                color = if (selected) Color(0xFF00E5FF) else Color(0xFF1E293B),
+                shape = RoundedCornerShape(16.dp)
+            )
+            .clickable { onClick() }
+            .padding(horizontal = 12.dp, vertical = 6.dp)
+    ) {
+        Text(
+            text = label,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = if (selected) Color.Black else Color(0xFFCBD5E1)
+        )
+    }
+}
+
+@Composable
 private fun SavedMapCard(
     map: IndoorMap,
     onView: () -> Unit,
@@ -207,6 +265,7 @@ private fun SavedMapCard(
         val formatter = SimpleDateFormat("MMM dd, yyyy • HH:mm", Locale.getDefault())
         formatter.format(Date(map.createdAt))
     }
+    val summary = remember(map) { map.summaryCounts() }
 
     Card(
         modifier = Modifier
@@ -232,8 +291,15 @@ private fun SavedMapCard(
                     )
                     Spacer(modifier = Modifier.height(3.dp))
                     Text(
-                        text = dateString,
+                        text = "${map.buildingId} • ${map.floorLabel}",
                         fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = Color(0xFF80D8FF)
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = dateString,
+                        fontSize = 11.sp,
                         color = Color(0xFF90A4AE)
                     )
                 }
@@ -261,7 +327,7 @@ private fun SavedMapCard(
                 }
             }
 
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             // Metrics row
             Row(
@@ -272,37 +338,54 @@ private fun SavedMapCard(
                     Text(text = "Total Path", fontSize = 11.sp, color = Color.Gray)
                     Text(
                         text = String.format("%.1f m", map.totalDistanceMeters),
-                        fontSize = 15.sp,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF00E5FF)
                     )
                 }
                 Column {
-                    Text(text = "Direct Line", fontSize = 11.sp, color = Color.Gray)
-                    Text(
-                        text = String.format("%.1f m", map.directDistanceMeters),
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFFB0BEC5)
-                    )
-                }
-                Column {
-                    Text(text = "Segments", fontSize = 11.sp, color = Color.Gray)
+                    Text(text = "Corridors", fontSize = 11.sp, color = Color.Gray)
                     Text(
                         text = "${map.segments.size}",
-                        fontSize = 15.sp,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFFFFD54F)
                     )
                 }
                 Column {
-                    Text(text = "Turns", fontSize = 11.sp, color = Color.Gray)
-                    val turnCount = map.nodes.count { it.type == com.indoornav.data.NodeType.TURN_LEFT || it.type == com.indoornav.data.NodeType.TURN_RIGHT }
+                    Text(text = "Rooms", fontSize = 11.sp, color = Color.Gray)
                     Text(
-                        text = "$turnCount",
-                        fontSize = 15.sp,
+                        text = "${summary.rooms}",
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFFFF8A65)
+                        color = Color(0xFF81D4FA)
+                    )
+                }
+                Column {
+                    Text(text = "Junctions", fontSize = 11.sp, color = Color.Gray)
+                    Text(
+                        text = "${summary.junctions}",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFFFFB74D)
+                    )
+                }
+                Column {
+                    Text(text = "Stairs/Lift", fontSize = 11.sp, color = Color.Gray)
+                    Text(
+                        text = "${summary.verticalConnectors}",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFFA5B4FC)
+                    )
+                }
+                Column {
+                    Text(text = "Dead Ends", fontSize = 11.sp, color = Color.Gray)
+                    Text(
+                        text = "${summary.deadEnds}",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFFEF5350)
                     )
                 }
             }

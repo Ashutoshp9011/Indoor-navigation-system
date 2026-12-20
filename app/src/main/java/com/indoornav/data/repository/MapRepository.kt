@@ -76,6 +76,26 @@ class MapRepository(
         }
     }
 
+    /**
+     * Returns all floor maps belonging to the given buildingId, ordered by floor number.
+     */
+    fun getMapsByBuilding(buildingId: String): List<IndoorMap> {
+        return getAllMaps()
+            .filter { it.buildingId == buildingId }
+            .sortedWith(compareBy<IndoorMap> { it.floorNumber }.thenByDescending { it.createdAt })
+    }
+
+    /**
+     * Groups all saved maps by buildingId, with each building's floors sorted by floor number.
+     */
+    fun getMapsGroupedByBuilding(): Map<String, List<IndoorMap>> {
+        return getAllMaps()
+            .groupBy { it.buildingId }
+            .mapValues { (_, floors) ->
+                floors.sortedWith(compareBy<IndoorMap> { it.floorNumber }.thenByDescending { it.createdAt })
+            }
+    }
+
     companion object {
         private const val TAG = "MapRepository"
     }
