@@ -61,127 +61,126 @@
 38-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:12:9-41
 39        android:supportsRtl="true"
 39-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:13:9-35
-40        android:testOnly="true"
-41        android:theme="@android:style/Theme.Material.NoActionBar" >
-41-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:14:9-66
-42        <meta-data
-42-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:16:9-18:40
-43            android:name="com.google.ar.core"
-43-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:17:13-46
-44            android:value="required" />
-44-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:18:13-37
-45
-46        <activity
-46-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:20:9-28:20
-47            android:name="com.indoornav.ui.MainActivity"
-47-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:21:13-57
-48            android:configChanges="orientation|screenSize|keyboardHidden"
-48-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:23:13-74
-49            android:exported="true" >
-49-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:22:13-36
-50            <intent-filter>
-50-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:24:13-27:29
-51                <action android:name="android.intent.action.MAIN" />
-51-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:25:17-69
-51-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:25:25-66
-52
-53                <category android:name="android.intent.category.LAUNCHER" />
-53-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:26:17-77
-53-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:26:27-74
-54            </intent-filter>
-55        </activity>
-56        <activity
-56-->[androidx.compose.ui:ui-tooling-android:1.7.5] C:\Users\ashut\.gradle\caches\8.11.1\transforms\1356ff066993f63b921371962f2987cc\transformed\ui-tooling-release\AndroidManifest.xml:23:9-25:39
-57            android:name="androidx.compose.ui.tooling.PreviewActivity"
-57-->[androidx.compose.ui:ui-tooling-android:1.7.5] C:\Users\ashut\.gradle\caches\8.11.1\transforms\1356ff066993f63b921371962f2987cc\transformed\ui-tooling-release\AndroidManifest.xml:24:13-71
-58            android:exported="true" />
-58-->[androidx.compose.ui:ui-tooling-android:1.7.5] C:\Users\ashut\.gradle\caches\8.11.1\transforms\1356ff066993f63b921371962f2987cc\transformed\ui-tooling-release\AndroidManifest.xml:25:13-36
-59
-60        <provider
-60-->[androidx.emoji2:emoji2:1.3.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\94c80e7b3c6d19025ff86978134702ed\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
-61            android:name="androidx.startup.InitializationProvider"
-61-->[androidx.emoji2:emoji2:1.3.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\94c80e7b3c6d19025ff86978134702ed\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
-62            android:authorities="com.indoornav.androidx-startup"
-62-->[androidx.emoji2:emoji2:1.3.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\94c80e7b3c6d19025ff86978134702ed\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
-63            android:exported="false" >
-63-->[androidx.emoji2:emoji2:1.3.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\94c80e7b3c6d19025ff86978134702ed\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
-64            <meta-data
-64-->[androidx.emoji2:emoji2:1.3.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\94c80e7b3c6d19025ff86978134702ed\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
-65                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-65-->[androidx.emoji2:emoji2:1.3.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\94c80e7b3c6d19025ff86978134702ed\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
-66                android:value="androidx.startup" />
-66-->[androidx.emoji2:emoji2:1.3.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\94c80e7b3c6d19025ff86978134702ed\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
-67            <meta-data
-67-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\ashut\.gradle\caches\8.11.1\transforms\c3ed4da5ea40af1de10dc57dacaa7b40\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:29:13-31:52
-68                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-68-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\ashut\.gradle\caches\8.11.1\transforms\c3ed4da5ea40af1de10dc57dacaa7b40\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:30:17-78
-69                android:value="androidx.startup" />
-69-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\ashut\.gradle\caches\8.11.1\transforms\c3ed4da5ea40af1de10dc57dacaa7b40\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:31:17-49
-70            <meta-data
-70-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
-71                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-71-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
-72                android:value="androidx.startup" />
-72-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
-73        </provider> <!-- The minimal version code of ARCore APK required for an app using this SDK. -->
-74        <meta-data
-74-->[com.google.ar:core:1.44.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\42e20acc7a7787ff90b64c4e786bbb7a\transformed\core-1.44.0\AndroidManifest.xml:32:9-34:41
-75            android:name="com.google.ar.core.min_apk_version"
-75-->[com.google.ar:core:1.44.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\42e20acc7a7787ff90b64c4e786bbb7a\transformed\core-1.44.0\AndroidManifest.xml:33:13-62
-76            android:value="240920000" /> <!-- This activity is critical for installing ARCore when it is not already present. -->
-76-->[com.google.ar:core:1.44.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\42e20acc7a7787ff90b64c4e786bbb7a\transformed\core-1.44.0\AndroidManifest.xml:34:13-38
-77        <activity
-77-->[com.google.ar:core:1.44.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\42e20acc7a7787ff90b64c4e786bbb7a\transformed\core-1.44.0\AndroidManifest.xml:36:9-42:80
-78            android:name="com.google.ar.core.InstallActivity"
-78-->[com.google.ar:core:1.44.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\42e20acc7a7787ff90b64c4e786bbb7a\transformed\core-1.44.0\AndroidManifest.xml:37:13-62
-79            android:configChanges="keyboardHidden|orientation|screenSize"
-79-->[com.google.ar:core:1.44.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\42e20acc7a7787ff90b64c4e786bbb7a\transformed\core-1.44.0\AndroidManifest.xml:38:13-74
-80            android:excludeFromRecents="true"
-80-->[com.google.ar:core:1.44.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\42e20acc7a7787ff90b64c4e786bbb7a\transformed\core-1.44.0\AndroidManifest.xml:39:13-46
-81            android:exported="false"
-81-->[com.google.ar:core:1.44.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\42e20acc7a7787ff90b64c4e786bbb7a\transformed\core-1.44.0\AndroidManifest.xml:40:13-37
-82            android:launchMode="singleTop"
-82-->[com.google.ar:core:1.44.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\42e20acc7a7787ff90b64c4e786bbb7a\transformed\core-1.44.0\AndroidManifest.xml:41:13-43
-83            android:theme="@android:style/Theme.Material.Light.Dialog.Alert" />
-83-->[com.google.ar:core:1.44.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\42e20acc7a7787ff90b64c4e786bbb7a\transformed\core-1.44.0\AndroidManifest.xml:42:13-77
-84
-85        <receiver
-85-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
-86            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-86-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
-87            android:directBootAware="false"
-87-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
-88            android:enabled="true"
-88-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
-89            android:exported="true"
-89-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
-90            android:permission="android.permission.DUMP" >
-90-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
-91            <intent-filter>
-91-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
-92                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-92-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
-92-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
-93            </intent-filter>
-94            <intent-filter>
-94-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
-95                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-95-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
-95-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
-96            </intent-filter>
-97            <intent-filter>
-97-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
-98                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-98-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
-98-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
-99            </intent-filter>
-100            <intent-filter>
-100-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
-101                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-101-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
-101-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
-102            </intent-filter>
-103        </receiver>
-104    </application>
-105
-106</manifest>
+40        android:theme="@android:style/Theme.Material.NoActionBar" >
+40-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:14:9-66
+41        <meta-data
+41-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:16:9-18:40
+42            android:name="com.google.ar.core"
+42-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:17:13-46
+43            android:value="required" />
+43-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:18:13-37
+44
+45        <activity
+45-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:20:9-28:20
+46            android:name="com.indoornav.ui.MainActivity"
+46-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:21:13-57
+47            android:configChanges="orientation|screenSize|keyboardHidden"
+47-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:23:13-74
+48            android:exported="true" >
+48-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:22:13-36
+49            <intent-filter>
+49-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:24:13-27:29
+50                <action android:name="android.intent.action.MAIN" />
+50-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:25:17-69
+50-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:25:25-66
+51
+52                <category android:name="android.intent.category.LAUNCHER" />
+52-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:26:17-77
+52-->C:\AndroidStudioProjects\IndoorNavigation\app\src\main\AndroidManifest.xml:26:27-74
+53            </intent-filter>
+54        </activity>
+55        <activity
+55-->[androidx.compose.ui:ui-tooling-android:1.7.5] C:\Users\ashut\.gradle\caches\8.11.1\transforms\1356ff066993f63b921371962f2987cc\transformed\ui-tooling-release\AndroidManifest.xml:23:9-25:39
+56            android:name="androidx.compose.ui.tooling.PreviewActivity"
+56-->[androidx.compose.ui:ui-tooling-android:1.7.5] C:\Users\ashut\.gradle\caches\8.11.1\transforms\1356ff066993f63b921371962f2987cc\transformed\ui-tooling-release\AndroidManifest.xml:24:13-71
+57            android:exported="true" />
+57-->[androidx.compose.ui:ui-tooling-android:1.7.5] C:\Users\ashut\.gradle\caches\8.11.1\transforms\1356ff066993f63b921371962f2987cc\transformed\ui-tooling-release\AndroidManifest.xml:25:13-36
+58
+59        <provider
+59-->[androidx.emoji2:emoji2:1.3.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\94c80e7b3c6d19025ff86978134702ed\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+60            android:name="androidx.startup.InitializationProvider"
+60-->[androidx.emoji2:emoji2:1.3.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\94c80e7b3c6d19025ff86978134702ed\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+61            android:authorities="com.indoornav.androidx-startup"
+61-->[androidx.emoji2:emoji2:1.3.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\94c80e7b3c6d19025ff86978134702ed\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+62            android:exported="false" >
+62-->[androidx.emoji2:emoji2:1.3.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\94c80e7b3c6d19025ff86978134702ed\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
+63            <meta-data
+63-->[androidx.emoji2:emoji2:1.3.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\94c80e7b3c6d19025ff86978134702ed\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+64                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+64-->[androidx.emoji2:emoji2:1.3.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\94c80e7b3c6d19025ff86978134702ed\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+65                android:value="androidx.startup" />
+65-->[androidx.emoji2:emoji2:1.3.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\94c80e7b3c6d19025ff86978134702ed\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+66            <meta-data
+66-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\ashut\.gradle\caches\8.11.1\transforms\c3ed4da5ea40af1de10dc57dacaa7b40\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:29:13-31:52
+67                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+67-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\ashut\.gradle\caches\8.11.1\transforms\c3ed4da5ea40af1de10dc57dacaa7b40\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:30:17-78
+68                android:value="androidx.startup" />
+68-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\ashut\.gradle\caches\8.11.1\transforms\c3ed4da5ea40af1de10dc57dacaa7b40\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:31:17-49
+69            <meta-data
+69-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+70                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+70-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+71                android:value="androidx.startup" />
+71-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+72        </provider> <!-- The minimal version code of ARCore APK required for an app using this SDK. -->
+73        <meta-data
+73-->[com.google.ar:core:1.44.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\42e20acc7a7787ff90b64c4e786bbb7a\transformed\core-1.44.0\AndroidManifest.xml:32:9-34:41
+74            android:name="com.google.ar.core.min_apk_version"
+74-->[com.google.ar:core:1.44.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\42e20acc7a7787ff90b64c4e786bbb7a\transformed\core-1.44.0\AndroidManifest.xml:33:13-62
+75            android:value="240920000" /> <!-- This activity is critical for installing ARCore when it is not already present. -->
+75-->[com.google.ar:core:1.44.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\42e20acc7a7787ff90b64c4e786bbb7a\transformed\core-1.44.0\AndroidManifest.xml:34:13-38
+76        <activity
+76-->[com.google.ar:core:1.44.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\42e20acc7a7787ff90b64c4e786bbb7a\transformed\core-1.44.0\AndroidManifest.xml:36:9-42:80
+77            android:name="com.google.ar.core.InstallActivity"
+77-->[com.google.ar:core:1.44.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\42e20acc7a7787ff90b64c4e786bbb7a\transformed\core-1.44.0\AndroidManifest.xml:37:13-62
+78            android:configChanges="keyboardHidden|orientation|screenSize"
+78-->[com.google.ar:core:1.44.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\42e20acc7a7787ff90b64c4e786bbb7a\transformed\core-1.44.0\AndroidManifest.xml:38:13-74
+79            android:excludeFromRecents="true"
+79-->[com.google.ar:core:1.44.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\42e20acc7a7787ff90b64c4e786bbb7a\transformed\core-1.44.0\AndroidManifest.xml:39:13-46
+80            android:exported="false"
+80-->[com.google.ar:core:1.44.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\42e20acc7a7787ff90b64c4e786bbb7a\transformed\core-1.44.0\AndroidManifest.xml:40:13-37
+81            android:launchMode="singleTop"
+81-->[com.google.ar:core:1.44.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\42e20acc7a7787ff90b64c4e786bbb7a\transformed\core-1.44.0\AndroidManifest.xml:41:13-43
+82            android:theme="@android:style/Theme.Material.Light.Dialog.Alert" />
+82-->[com.google.ar:core:1.44.0] C:\Users\ashut\.gradle\caches\8.11.1\transforms\42e20acc7a7787ff90b64c4e786bbb7a\transformed\core-1.44.0\AndroidManifest.xml:42:13-77
+83
+84        <receiver
+84-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+85            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+85-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+86            android:directBootAware="false"
+86-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+87            android:enabled="true"
+87-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+88            android:exported="true"
+88-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+89            android:permission="android.permission.DUMP" >
+89-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+90            <intent-filter>
+90-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+91                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+91-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+91-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+92            </intent-filter>
+93            <intent-filter>
+93-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+94                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+94-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+94-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+95            </intent-filter>
+96            <intent-filter>
+96-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+97                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+97-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+97-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+98            </intent-filter>
+99            <intent-filter>
+99-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+100                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+100-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+100-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ashut\.gradle\caches\8.11.1\transforms\ae6fce3509efadafccf0dd83558b3129\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+101            </intent-filter>
+102        </receiver>
+103    </application>
+104
+105</manifest>

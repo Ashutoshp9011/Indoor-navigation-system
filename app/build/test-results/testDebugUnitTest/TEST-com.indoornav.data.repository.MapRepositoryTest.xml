@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.indoornav.data.repository.MapRepositoryTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-09-08T17:27:34" hostname="ASHUTOSH" time="0.113">
+<testsuite name="com.indoornav.data.repository.MapRepositoryTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-20T18:33:50" hostname="ASHUTOSH" time="0.283">
   <properties/>
-  <testcase name="testRenameMap" classname="com.indoornav.data.repository.MapRepositoryTest" time="0.06"/>
-  <testcase name="testSaveAndRetrieveMap" classname="com.indoornav.data.repository.MapRepositoryTest" time="0.009"/>
-  <testcase name="testDeleteMap" classname="com.indoornav.data.repository.MapRepositoryTest" time="0.01"/>
-  <testcase name="testGetAllMapsSortedByDate" classname="com.indoornav.data.repository.MapRepositoryTest" time="0.031"/>
+  <testcase name="testRenameMap" classname="com.indoornav.data.repository.MapRepositoryTest" time="0.112"/>
+  <testcase name="testSaveAndRetrieveMap" classname="com.indoornav.data.repository.MapRepositoryTest" time="0.016"/>
+  <testcase name="testClearReverseConnectorLinkHandlesMissingOrDeletedTargetSafely" classname="com.indoornav.data.repository.MapRepositoryTest" time="0.028"/>
+  <testcase name="testReplacingFloorMapKeepsBuildingFloorListClean" classname="com.indoornav.data.repository.MapRepositoryTest" time="0.026"/>
+  <testcase name="testDeleteMap" classname="com.indoornav.data.repository.MapRepositoryTest" time="0.014"/>
+  <testcase name="testGetAllMapsSortedByDate" classname="com.indoornav.data.repository.MapRepositoryTest" time="0.029"/>
+  <testcase name="testClearReverseConnectorLinkRemovesMatchingAndPreservesUnrelated" classname="com.indoornav.data.repository.MapRepositoryTest" time="0.019"/>
+  <testcase name="testResolveFloorLabelAndConflictDetection" classname="com.indoornav.data.repository.MapRepositoryTest" time="0.008"/>
+  <testcase name="testGetMapsByBuildingOrderedByFloor" classname="com.indoornav.data.repository.MapRepositoryTest" time="0.029"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

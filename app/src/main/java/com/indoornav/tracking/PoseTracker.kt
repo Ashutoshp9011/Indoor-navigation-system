@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import com.indoornav.data.BuildingNode
 import com.indoornav.data.CorridorSide
+import com.indoornav.data.NavigationEdge
 import com.indoornav.data.RoomSize
 import com.indoornav.data.SemanticNodeType
 
@@ -36,9 +37,15 @@ data class TrackerUiState(
     val directDistance: Float = 0f,
     val currentPosition: Vector2D = Vector2D.ZERO,
     val currentHeading: Vector2D = Vector2D.FORWARD,
+    val buildingId: String = IndoorMap.DEFAULT_BUILDING_ID,
+    val floorId: String = IndoorMap.DEFAULT_FLOOR_ID,
+    val floorLabel: String = IndoorMap.DEFAULT_FLOOR_LABEL,
+    val floorNumber: Int = IndoorMap.DEFAULT_FLOOR_NUMBER,
+    val currentAnchorNodeId: Int? = null,
     val nodes: List<MapNode> = emptyList(),
     val segments: List<PathSegment> = emptyList(),
     val buildingNodes: List<BuildingNode> = emptyList(),
+    val navigationEdges: List<NavigationEdge> = emptyList(),
     val completedMap: IndoorMap? = null,
     val latestPose: Pose? = null
 )
@@ -138,8 +145,35 @@ class PoseTracker(
     }
 
     /**
-     * User pressed FINISH button.
+     * Sets the active building and floor metadata for this mapping session.
      */
+    fun setFloorInfo(
+        buildingId: String,
+        floorId: String,
+        floorLabel: String,
+        floorNumber: Int
+    ) {
+        mapEngine.setFloorInfo(buildingId, floorId, floorLabel, floorNumber)
+        syncState(_state.value.trackingStatus, _state.value.statusMessage)
+    }
+
+    /**
+     * Branches a new corridor from an existing map node (e.g., a junction).
+     */
+    fun branchFromNode(nodeId: Int): Boolean {
+        val branched = mapEngine.branchFromNode(nodeId, latestPose)
+        syncState(_state.value.trackingStatus, _state.value.statusMessage)
+        return branched
+    }
+
+    /**
+     * Connects the current corridor anchor to an existing corridor node (loop / T-join).
+     */
+    fun connectToNode(targetNodeId: Int): Boolean {
+        val connected = mapEngine.connectToNode(targetNodeId, latestPose)
+        syncState(_state.value.trackingStatus, _state.value.statusMessage)
+        return connected
+    }
 
     /**
      * Adds a semantic building node at the current mapped position.
@@ -148,20 +182,62 @@ class PoseTracker(
         name: String,
         type: SemanticNodeType,
         side: CorridorSide? = null,
-        roomSize: RoomSize? = null
+        roomSize: RoomSize? = null,
+        connectedFloorId: String? = null,
+        connectedNodeId: String? = null
     ): BuildingNode? {
-
         val node = mapEngine.addBuildingNode(
             name = name,
             type = type,
             side = side,
-            roomSize = roomSize
+            roomSize = roomSize,
+            connectedFloorId = connectedFloorId,
+            connectedNodeId = connectedNodeId
         )
 
         syncState(_state.value.trackingStatus, _state.value.statusMessage)
-
         return node
     }
+
+    /**
+     * Updates an existing semantic building node.
+     */
+    fun updateBuildingNode(
+        nodeId: String,
+        name: String? = null,
+        side: CorridorSide? = null,
+        roomSize: RoomSize? = null,
+        connectedFloorId: String? = null,
+        connectedNodeId: String? = null,
+        updateConnectedFloor: Boolean = false,
+        updateConnectedNode: Boolean = false
+    ): BuildingNode? {
+        val updated = mapEngine.updateBuildingNode(
+            nodeId = nodeId,
+            name = name,
+            side = side,
+            roomSize = roomSize,
+            connectedFloorId = connectedFloorId,
+            connectedNodeId = connectedNodeId,
+            updateConnectedFloor = updateConnectedFloor,
+            updateConnectedNode = updateConnectedNode
+        )
+        syncState(_state.value.trackingStatus, _state.value.statusMessage)
+        return updated
+    }
+
+    /**
+     * Removes a semantic building node (and any linked auto-generated room door).
+     */
+    fun removeBuildingNode(nodeId: String): Boolean {
+        val removed = mapEngine.removeBuildingNode(nodeId)
+        syncState(_state.value.trackingStatus, _state.value.statusMessage)
+        return removed
+    }
+
+    /**
+     * User pressed FINISH button.
+     */
     fun finishMapping(mapName: String = "Indoor Map"): IndoorMap? {
         val result = mapEngine.finishMapping(latestPose, mapName)
         syncState(_state.value.trackingStatus, _state.value.statusMessage)
@@ -186,9 +262,15 @@ class PoseTracker(
             directDistance = engineState.directDistance,
             currentPosition = engineState.currentPosition,
             currentHeading = engineState.currentHeading,
+            buildingId = engineState.buildingId,
+            floorId = engineState.floorId,
+            floorLabel = engineState.floorLabel,
+            floorNumber = engineState.floorNumber,
+            currentAnchorNodeId = engineState.currentAnchorNodeId,
             nodes = engineState.nodes,
             segments = engineState.segments,
             buildingNodes = engineState.buildingNodes,
+            navigationEdges = engineState.navigationEdges,
             completedMap = engineState.completedMap,
             latestPose = latestPose
         )

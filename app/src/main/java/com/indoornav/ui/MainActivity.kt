@@ -22,6 +22,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.indoornav.data.IndoorMap
+import com.indoornav.data.buildUnifiedNavigationEdges
+import com.indoornav.data.clearReverseConnectorLink
 import com.indoornav.data.repository.MapRepository
 import com.indoornav.tracking.PoseTracker
 
@@ -90,6 +92,7 @@ class MainActivity : ComponentActivity() {
                             if (hasCameraPermission) {
                                 MappingScreen(
                                     poseTracker = poseTracker,
+                                    existingMaps = savedMapsList,
                                     onBackClick = {
                                         poseTracker.resetMapping()
                                         poseTracker.pause()
@@ -109,11 +112,28 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                         is AppScreen.MapResult -> {
+                            val buildingFloors = mapRepository.getMapsByBuilding(screen.map.buildingId)
                             MapResultScreen(
                                 indoorMap = screen.map,
+                                buildingFloors = buildingFloors,
+                                allSavedMaps = savedMapsList,
+                                onSelectFloor = { floorMap ->
+                                    currentScreen = AppScreen.MapResult(floorMap)
+                                },
                                 onSaveMap = { updatedMap ->
                                     mapRepository.saveMap(updatedMap)
                                     savedMapsList = mapRepository.getAllMaps()
+                                },
+                                onReplaceFloorMap = { oldId, updatedMap ->
+                                    mapRepository.deleteMap(oldId)
+                                    mapRepository.saveMap(updatedMap)
+                                    savedMapsList = mapRepository.getAllMaps()
+                                },
+                                onLinkConnectorBidirectional = { targetMap, targetNodeId, fromFloorId, fromNodeId ->
+                                    linkTargetConnector(targetMap, targetNodeId, fromFloorId, fromNodeId)
+                                },
+                                onUnlinkConnectorBidirectional = { bldgId, targetFloorId, sourceNodeId, sourceFloorId, expectedTargetNodeId ->
+                                    unlinkTargetConnector(bldgId, targetFloorId, sourceNodeId, sourceFloorId, expectedTargetNodeId)
                                 },
                                 onDiscard = {
                                     poseTracker.resetMapping()
@@ -137,11 +157,28 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                         is AppScreen.SavedMapDetail -> {
+                            val buildingFloors = mapRepository.getMapsByBuilding(screen.map.buildingId)
                             MapResultScreen(
                                 indoorMap = screen.map,
+                                buildingFloors = buildingFloors,
+                                allSavedMaps = savedMapsList,
+                                onSelectFloor = { floorMap ->
+                                    currentScreen = AppScreen.SavedMapDetail(floorMap)
+                                },
                                 onSaveMap = { updatedMap ->
                                     mapRepository.saveMap(updatedMap)
                                     savedMapsList = mapRepository.getAllMaps()
+                                },
+                                onReplaceFloorMap = { oldId, updatedMap ->
+                                    mapRepository.deleteMap(oldId)
+                                    mapRepository.saveMap(updatedMap)
+                                    savedMapsList = mapRepository.getAllMaps()
+                                },
+                                onLinkConnectorBidirectional = { targetMap, targetNodeId, fromFloorId, fromNodeId ->
+                                    linkTargetConnector(targetMap, targetNodeId, fromFloorId, fromNodeId)
+                                },
+                                onUnlinkConnectorBidirectional = { bldgId, targetFloorId, sourceNodeId, sourceFloorId, expectedTargetNodeId ->
+                                    unlinkTargetConnector(bldgId, targetFloorId, sourceNodeId, sourceFloorId, expectedTargetNodeId)
                                 },
                                 onDiscard = {
                                     savedMapsList = mapRepository.getAllMaps()
@@ -170,6 +207,66 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() {
         super.onDestroy()
         poseTracker.stop()
+    }
+
+    private fun linkTargetConnector(
+        targetMap: IndoorMap,
+        targetNodeId: String,
+        fromFloorId: String,
+        fromNodeId: String
+    ) {
+        val updatedNodes = targetMap.buildingNodes.map {
+            if (it.id == targetNodeId) {
+                it.copy(connectedFloorId = fromFloorId, connectedNodeId = fromNodeId)
+            } else it
+        }
+        val updatedEdges = buildUnifiedNavigationEdges(
+            nodes = targetMap.nodes,
+            segments = targetMap.segments,
+            buildingNodes = updatedNodes,
+            existingEdges = targetMap.navigationEdges
+        )
+        mapRepository.saveMap(
+            targetMap.copy(
+                buildingNodes = updatedNodes,
+                navigationEdges = updatedEdges
+            )
+        )
+        savedMapsList = mapRepository.getAllMaps()
+    }
+
+    private fun unlinkTargetConnector(
+        buildingId: String,
+        targetFloorId: String?,
+        sourceNodeId: String,
+        sourceFloorId: String,
+        expectedTargetNodeId: String?
+    ) {
+        val buildingMaps = mapRepository.getMapsByBuilding(buildingId)
+        val candidates = if (!targetFloorId.isNullOrBlank()) {
+            val exactFloor = buildingMaps.filter { it.floorId == targetFloorId }
+            exactFloor.ifEmpty { buildingMaps }
+        } else {
+            buildingMaps
+        }
+
+        var changed = false
+        for (targetMap in candidates) {
+            if (targetMap.floorId == sourceFloorId) continue
+            val updated = clearReverseConnectorLink(
+                targetMap = targetMap,
+                sourceNodeId = sourceNodeId,
+                sourceFloorId = sourceFloorId,
+                expectedTargetNodeId = expectedTargetNodeId
+            )
+            if (updated != targetMap) {
+                mapRepository.saveMap(updated)
+                changed = true
+            }
+        }
+        if (changed) {
+            savedMapsList = mapRepository.getAllMaps()
+        }
     }
 }
 
